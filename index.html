@@ -3,67 +3,115 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FAKE: Unmasking Financial Lies - Robert Kiyosaki</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Fake: Fake Money, Fake Teachers, Fake Assets - Robert T. Kiyosaki</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        :root {
-            --primary-dark: #0a0a0a;
-            --secondary-dark: #1a1a1a;
-            --accent-dark: #2a2a2a;
-            --text-primary: #ffffff;
-            --text-secondary: #b0b0b0;
-            --accent-red: #e74c3c;
-            --accent-gold: #f39c12;
-            --accent-green: #2ecc71;
-            --gradient-dark: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
-        }
-
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
+        :root {
+            --bg-primary: #0a0e27;
+            --bg-secondary: #151932;
+            --bg-card: #1e2139;
+            --text-primary: #e4e6eb;
+            --text-secondary: #b0b3b8;
+            --accent: #f7b731;
+            --accent-secondary: #5f27cd;
+            --accent-tertiary: #00d2d3;
+            --danger: #ee5a6f;
+            --success: #26de81;
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--primary-dark);
+            background-color: var(--bg-primary);
             color: var(--text-primary);
+            line-height: 1.6;
             overflow-x: hidden;
         }
 
-        /* Navigation */
-        .navbar {
-            background-color: rgba(10, 10, 10, 0.95) !important;
-            backdrop-filter: blur(10px);
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 5px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, rgba(10, 14, 39, 0.9) 0%, rgba(21, 25, 50, 0.9) 100%);
             position: fixed;
             width: 100%;
+            top: 0;
             z-index: 1000;
-            transition: all 0.3s ease;
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
         }
 
-        .navbar-brand {
-            font-weight: bold;
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
             font-size: 1.5rem;
-            color: var(--accent-red) !important;
+            font-weight: bold;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
         }
 
-        .nav-link {
-            color: var(--text-secondary) !important;
-            margin: 0 10px;
-            transition: color 0.3s ease;
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
         }
 
-        .nav-link:hover {
-            color: var(--text-primary) !important;
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
         }
 
         /* Hero Section */
         .hero {
-            min-height: 100vh;
-            background: var(--gradient-dark);
-            display: flex;
-            align-items: center;
+            margin-top: 80px;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, rgba(95, 39, 205, 0.2) 0%, rgba(0, 210, 211, 0.2) 100%);
+            text-align: center;
             position: relative;
             overflow: hidden;
         }
@@ -71,271 +119,42 @@
         .hero::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url('https://picsum.photos/seed/finance-dark/1920/1080.jpg') center/cover;
-            opacity: 0.2;
-            z-index: -1;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(247, 183, 49, 0.1) 0%, transparent 70%);
+            animation: pulse 15s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
         }
 
         .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
             position: relative;
             z-index: 1;
         }
 
         .hero h1 {
-            font-size: 4rem;
-            font-weight: bold;
-            margin-bottom: 20px;
-            background: linear-gradient(45deg, var(--accent-red), var(--accent-gold));
-            background-clip: text;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-secondary) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            animation: fadeInUp 1s ease;
+            animation: fadeInUp 1s ease-out;
         }
 
-        .hero-subtitle {
-            font-size: 1.5rem;
+        .hero p {
+            font-size: 1.2rem;
             color: var(--text-secondary);
-            margin-bottom: 30px;
-            animation: fadeInUp 1s ease 0.2s;
-            animation-fill-mode: both;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out 0.2s both;
         }
 
-        .btn-custom {
-            padding: 12px 30px;
-            font-size: 1.1rem;
-            border-radius: 50px;
-            margin: 10px;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            display: inline-block;
-        }
-
-        .btn-primary-custom {
-            background: linear-gradient(45deg, var(--accent-red), var(--accent-gold));
-            color: white;
-            border: none;
-        }
-
-        .btn-primary-custom:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(231, 76, 60, 0.3);
-        }
-
-        .btn-outline-custom {
-            border: 2px solid var(--accent-gold);
-            color: var(--accent-gold);
-        }
-
-        .btn-outline-custom:hover {
-            background-color: var(--accent-gold);
-            color: var(--primary-dark);
-        }
-
-        /* Section Styles */
-        .section {
-            padding: 80px 0;
-            background-color: var(--secondary-dark);
-        }
-
-        .section-title {
-            font-size: 3rem;
-            font-weight: bold;
-            text-align: center;
-            margin-bottom: 50px;
-            position: relative;
-        }
-
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100px;
-            height: 4px;
-            background: linear-gradient(90deg, var(--accent-red), var(--accent-gold));
-        }
-
-        /* Content Cards */
-        .content-card {
-            background-color: var(--accent-dark);
-            border-radius: 15px;
-            padding: 30px;
-            margin-bottom: 30px;
-            transition: all 0.3s ease;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .content-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
-            border-color: var(--accent-gold);
-        }
-
-        .card-icon {
-            font-size: 3rem;
-            color: var(--accent-gold);
-            margin-bottom: 20px;
-        }
-
-        /* Infographics */
-        .infographic-container {
-            background-color: var(--accent-dark);
-            border-radius: 15px;
-            padding: 40px;
-            margin: 30px 0;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .infographic-title {
-            font-size: 2rem;
-            color: var(--accent-gold);
-            margin-bottom: 30px;
-            text-align: center;
-        }
-
-        .stat-box {
-            background: linear-gradient(135deg, rgba(231, 76, 60, 0.1), rgba(243, 156, 18, 0.1));
-            border: 1px solid rgba(243, 156, 18, 0.3);
-            border-radius: 10px;
-            padding: 20px;
-            text-align: center;
-            margin: 15px 0;
-            transition: all 0.3s ease;
-        }
-
-        .stat-box:hover {
-            transform: scale(1.05);
-            background: linear-gradient(135deg, rgba(231, 76, 60, 0.2), rgba(243, 156, 18, 0.2));
-        }
-
-        .stat-number {
-            font-size: 2.5rem;
-            font-weight: bold;
-            color: var(--accent-gold);
-        }
-
-        .stat-label {
-            color: var(--text-secondary);
-            margin-top: 10px;
-        }
-
-        /* Video Section */
-        .video-container {
-            position: relative;
-            padding-bottom: 56.25%;
-            height: 0;
-            overflow: hidden;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-        }
-
-        .video-container iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border: none;
-            border-radius: 15px;
-        }
-
-        /* Timeline */
-        .timeline {
-            position: relative;
-            padding: 20px 0;
-        }
-
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 50%;
-            top: 0;
-            bottom: 0;
-            width: 2px;
-            background: linear-gradient(180deg, var(--accent-red), var(--accent-gold));
-        }
-
-        .timeline-item {
-            position: relative;
-            margin: 50px 0;
-        }
-
-        .timeline-content {
-            background-color: var(--accent-dark);
-            padding: 20px;
-            border-radius: 10px;
-            width: 45%;
-            transition: all 0.3s ease;
-        }
-
-        .timeline-item:nth-child(odd) .timeline-content {
-            margin-left: auto;
-        }
-
-        .timeline-content:hover {
-            transform: scale(1.05);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
-        }
-
-        .timeline-dot {
-            position: absolute;
-            left: 50%;
-            top: 20px;
-            width: 20px;
-            height: 20px;
-            background-color: var(--accent-gold);
-            border-radius: 50%;
-            transform: translateX(-50%);
-            box-shadow: 0 0 0 4px var(--primary-dark);
-        }
-
-        /* Comparison Table */
-        .comparison-table {
-            width: 100%;
-            border-collapse: separate;
-            border-spacing: 0 10px;
-        }
-
-        .comparison-table th {
-            background-color: var(--accent-gold);
-            color: var(--primary-dark);
-            padding: 15px;
-            text-align: left;
-            font-weight: bold;
-        }
-
-        .comparison-table th:first-child {
-            border-radius: 10px 0 0 10px;
-        }
-
-        .comparison-table th:last-child {
-            border-radius: 0 10px 10px 0;
-        }
-
-        .comparison-table td {
-            background-color: var(--accent-dark);
-            padding: 15px;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .comparison-table td:first-child {
-            border-left: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 10px 0 0 10px;
-        }
-
-        .comparison-table td:last-child {
-            border-right: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 0 10px 10px 0;
-        }
-
-        /* Animations */
         @keyframes fadeInUp {
             from {
                 opacity: 0;
@@ -347,38 +166,476 @@
             }
         }
 
-        .fade-in {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.6s ease;
+        .book-cover {
+            width: 200px;
+            height: 300px;
+            margin: 2rem auto;
+            background: linear-gradient(135deg, var(--accent-secondary) 0%, var(--accent-tertiary) 100%);
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: perspective(1000px) rotateY(-15deg);
+            transition: transform 0.5s;
+            animation: fadeInUp 1s ease-out 0.4s both;
         }
 
-        .fade-in.visible {
+        .book-cover:hover {
+            transform: perspective(1000px) rotateY(0deg);
+        }
+
+        .book-cover-text {
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .book-cover-text h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .book-cover-text p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Section Styling */
+        section {
+            margin-bottom: 4rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s, transform 0.6s;
+        }
+
+        section.visible {
             opacity: 1;
             transform: translateY(0);
         }
 
-        /* Responsive */
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        /* Card Grid */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Infographic Styles */
+        .infographic-container {
+            background: var(--bg-card);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .infographic-title {
+            text-align: center;
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: var(--accent);
+        }
+
+        /* Money Infographic */
+        .money-infographic {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .money-comparison {
+            text-align: center;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .money-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 1rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            position: relative;
+        }
+
+        .real-money {
+            background: linear-gradient(135deg, var(--success) 0%, #20bf6b 100%);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .fake-money {
+            background: linear-gradient(135deg, var(--danger) 0%, #eb3b5a 100%);
+            animation: float 3s ease-in-out infinite 1.5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .money-comparison h4 {
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .money-comparison ul {
+            list-style: none;
+            text-align: left;
+            color: var(--text-secondary);
+        }
+
+        .money-comparison li {
+            margin-bottom: 0.5rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .money-comparison li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        /* Teachers Infographic */
+        .teachers-infographic {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .teacher-type {
+            flex: 1;
+            min-width: 250px;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .teacher-type:hover {
+            transform: scale(1.05);
+        }
+
+        .fake-teacher {
+            background: linear-gradient(135deg, rgba(238, 90, 111, 0.2) 0%, rgba(238, 90, 111, 0.1) 100%);
+            border: 1px solid var(--danger);
+        }
+
+        .real-teacher {
+            background: linear-gradient(135deg, rgba(38, 222, 129, 0.2) 0%, rgba(38, 222, 129, 0.1) 100%);
+            border: 1px solid var(--success);
+        }
+
+        .teacher-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .fake-teacher .teacher-icon {
+            color: var(--danger);
+        }
+
+        .real-teacher .teacher-icon {
+            color: var(--success);
+        }
+
+        /* Assets Infographic */
+        .assets-infographic {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .asset-item {
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .asset-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .asset-item:hover::before {
+            opacity: 0.1;
+        }
+
+        .asset-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .asset-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .real-asset .asset-icon {
+            color: var(--success);
+        }
+
+        .fake-asset .asset-icon {
+            color: var(--danger);
+        }
+
+        .asset-label {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .asset-description {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* Action Steps */
+        .action-steps {
+            background: var(--bg-card);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            border-radius: 10px;
+            background: var(--bg-secondary);
+            transition: transform 0.3s;
+        }
+
+        .step-item:hover {
+            transform: translateX(10px);
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+
+        .step-content h4 {
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        .step-content p {
+            color: var(--text-secondary);
+        }
+
+        /* Statistics */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--bg-card);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, rgba(95, 39, 205, 0.2) 0%, rgba(0, 210, 211, 0.2) 100%);
+            border-radius: 15px;
+            padding: 3rem;
+            text-align: center;
+            margin: 3rem 0;
+        }
+
+        .cta h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: var(--gradient);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .social-links a {
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Responsive Design */
         @media (max-width: 768px) {
             .hero h1 {
-                font-size: 2.5rem;
-            }
-
-            .section-title {
                 font-size: 2rem;
             }
 
-            .timeline::before {
-                left: 30px;
+            .nav-links {
+                display: none;
             }
 
-            .timeline-content {
-                width: calc(100% - 60px);
-                margin-left: 60px !important;
+            .card-grid {
+                grid-template-columns: 1fr;
             }
 
-            .timeline-dot {
-                left: 30px;
+            .money-infographic,
+            .teachers-infographic {
+                flex-direction: column;
             }
         }
 
@@ -389,12 +646,12 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background-color: var(--primary-dark);
+            background: var(--bg-primary);
             display: flex;
             justify-content: center;
             align-items: center;
             z-index: 9999;
-            transition: opacity 0.5s ease;
+            transition: opacity 0.5s;
         }
 
         .loader.hidden {
@@ -405,521 +662,432 @@
         .loader-circle {
             width: 50px;
             height: 50px;
-            border: 3px solid var(--accent-dark);
-            border-top-color: var(--accent-gold);
+            border: 5px solid var(--bg-secondary);
+            border-top: 5px solid var(--accent);
             border-radius: 50%;
             animation: spin 1s linear infinite;
         }
 
         @keyframes spin {
-            to {
-                transform: rotate(360deg);
-            }
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
     </style>
 </head>
 <body>
-    <!-- Loader -->
+    <!-- Loading Screen -->
     <div class="loader" id="loader">
         <div class="loader-circle"></div>
     </div>
 
-    <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-dark">
-        <div class="container">
-            <a class="navbar-brand" href="#home">FAKE</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#fake-money">Fake Money</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#fake-teachers">Fake Teachers</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#fake-assets">Fake Assets</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#videos">Videos</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#resources">Resources</a></li>
-                    <li class="nav-item"><a class="nav-link" href="summary.html">Summary</a></li>
-                </ul>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-book"></i>
+                <span>FAKE</span>
             </div>
-        </div>
-    </nav>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#fake-money">Fake Money</a></li>
+                <li><a href="#fake-teachers">Fake Teachers</a></li>
+                <li><a href="#fake-assets">Fake Assets</a></li>
+                <li><a href="#insights">Insights</a></li>
+            </ul>
+        </nav>
+    </header>
 
     <!-- Hero Section -->
     <section class="hero" id="home">
-        <div class="container">
-            <div class="row align-items-center min-vh-100">
-                <div class="col-lg-6 hero-content">
-                    <h1>FAKE</h1>
-                    <p class="hero-subtitle">Fake Money, Fake Teachers, Fake Assets</p>
-                    <p class="lead mb-4">How Lies Are Making The Poor and Middle Class Poorer</p>
-                    <p class="mb-4">A groundbreaking book by Robert T. Kiyosaki that exposes the financial deceptions keeping millions trapped in economic struggle.</p>
-                    <div>
-                        <a href="#overview" class="btn-custom btn-primary-custom">Explore The Truth</a>
-                        <a href="#videos" class="btn-custom btn-outline-custom">Watch Videos</a>
-                    </div>
-                </div>
-                <div class="col-lg-6">
-                    <div class="text-center">
-                        <img src="https://picsum.photos/seed/book-cover/400/600.jpg" alt="Book Cover" class="img-fluid rounded shadow-lg" style="max-height: 500px;">
-                    </div>
+        <div class="hero-content">
+            <h1>Fake: Fake Money, Fake Teachers, Fake Assets</h1>
+            <p>A Comprehensive Understanding of Robert T. Kiyosaki's Critical Insights on Modern Finance</p>
+            <div class="book-cover">
+                <div class="book-cover-text">
+                    <h2>FAKE</h2>
+                    <p>Robert T. Kiyosaki</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Overview Section -->
-    <section class="section" id="overview">
-        <div class="container">
-            <h2 class="section-title fade-in">The Financial Deception</h2>
-            <div class="row">
-                <div class="col-lg-8 mx-auto">
-                    <div class="content-card fade-in">
-                        <p class="lead">In "FAKE," Robert Kiyosaki delivers a powerful wake-up call about the three fundamental lies that are destroying the financial future of the poor and middle class:</p>
-                        <ul class="list-unstyled mt-4">
-                            <li class="mb-3"><i class="fas fa-coins text-warning me-3"></i> <strong>FAKE MONEY:</strong> How the financial system creates money out of thin air, devaluing your savings</li>
-                            <li class="mb-3"><i class="fas fa-graduation-cap text-warning me-3"></i> <strong>FAKE TEACHERS:</strong> Why traditional education fails to teach financial literacy</li>
-                            <li class="mb-3"><i class="fas fa-chart-line text-warning me-3"></i> <strong>FAKE ASSETS:</strong> The difference between real wealth-building assets and financial traps</li>
+    <!-- Main Content -->
+    <main>
+        <!-- Fake Money Section -->
+        <section id="fake-money">
+            <div class="section-header">
+                <h2>Fake Money</h2>
+                <p>Understanding the Illusion of Modern Currency</p>
+            </div>
+
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <h3>What is Fake Money?</h3>
+                    <p>Kiyosaki argues that today's money is "fake" because it's fiat currency—money not backed by physical commodities like gold but by government decree.</p>
+                    <p>This system allows central banks to print unlimited amounts of money, leading to inflation and devaluation of your savings.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>The Impact</h3>
+                    <p>Inflation erodes purchasing power, meaning your savings and income buy less over time. This disproportionately affects the poor and middle class who rely on wages and cash savings.</p>
+                    <p>The 2008 financial crisis and recent quantitative easing programs demonstrate how governments inject money into the economy without necessarily increasing real wealth.</p>
+                </div>
+            </div>
+
+            <div class="infographic-container">
+                <h3 class="infographic-title">Real vs Fake Money Comparison</h3>
+                <div class="money-infographic">
+                    <div class="money-comparison">
+                        <div class="money-icon real-money">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                        <h4>Real Money</h4>
+                        <ul>
+                            <li>Backed by physical assets</li>
+                            <li>Limited supply</li>
+                            <li>Stores value over time</li>
+                            <li>Protection against inflation</li>
                         </ul>
                     </div>
-                </div>
-            </div>
-
-            <!-- Key Statistics Infographic -->
-            <div class="infographic-container fade-in">
-                <h3 class="infographic-title">The Wealth Gap Reality</h3>
-                <div class="row">
-                    <div class="col-md-4">
-                        <div class="stat-box">
-                            <div class="stat-number">1%</div>
-                            <div class="stat-label">Own 40% of global wealth</div>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="stat-box">
-                            <div class="stat-number">78%</div>
-                            <div class="stat-label">Live paycheck to paycheck</div>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="stat-box">
-                            <div class="stat-number">-7%</div>
-                            <div class="stat-label">Annual dollar purchasing power loss</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Fake Money Section -->
-    <section class="section" id="fake-money" style="background-color: var(--primary-dark);">
-        <div class="container">
-            <h2 class="section-title fade-in">FAKE MONEY</h2>
-            <div class="row">
-                <div class="col-lg-6 fade-in">
-                    <div class="content-card">
-                        <div class="card-icon">
+                    <div class="money-comparison">
+                        <div class="money-icon fake-money">
                             <i class="fas fa-money-bill-wave"></i>
                         </div>
-                        <h3 class="mb-3">The Illusion of Currency</h3>
-                        <p>Kiyosaki reveals how modern money has become disconnected from real value. Since 1971, when the dollar was detached from the gold standard, money has become nothing more than government debt.</p>
-                        <p class="mt-3">Key insights:</p>
+                        <h4>Fake Money</h4>
                         <ul>
-                            <li>Fiat currency is created from debt, not value</li>
-                            <li>Central banks can print unlimited money, causing inflation</li>
-                            <li>Your savings lose value while debt becomes cheaper</li>
-                            <li>The system is designed to transfer wealth to the informed</li>
+                            <li>Fiat currency (government decree)</li>
+                            <li>Unlimited printing possible</li>
+                            <li>Value decreases over time</li>
+                            <li>Vulnerable to inflation</li>
                         </ul>
                     </div>
                 </div>
-                <div class="col-lg-6 fade-in">
-                    <div class="infographic-container">
-                        <h4 class="text-center mb-4">Money Evolution Timeline</h4>
-                        <div class="timeline">
-                            <div class="timeline-item">
-                                <div class="timeline-dot"></div>
-                                <div class="timeline-content">
-                                    <h5>1944</h5>
-                                    <p>Bretton Woods: Dollar backed by gold at $35/oz</p>
-                                </div>
-                            </div>
-                            <div class="timeline-item">
-                                <div class="timeline-dot"></div>
-                                <div class="timeline-content">
-                                    <h5>1971</h5>
-                                    <p>Nixon Shock: Dollar becomes fiat currency</p>
-                                </div>
-                            </div>
-                            <div class="timeline-item">
-                                <div class="timeline-dot"></div>
-                                <div class="timeline-content">
-                                    <h5>2008</h5>
-                                    <p>Quantitative Easing: Money printing begins</p>
-                                </div>
-                            </div>
-                            <div class="timeline-item">
-                                <div class="timeline-dot"></div>
-                                <div class="timeline-content">
-                                    <h5>2020</h5>
-                                    <p>Unprecedented money creation worldwide</p>
-                                </div>
-                            </div>
-                        </div>
+            </div>
+
+            <div class="action-steps">
+                <h3 class="infographic-title">Actionable Advice</h3>
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Protect Yourself from Inflation</h4>
+                        <p>Invest in assets that historically outpace inflation, such as real estate, stocks, precious metals, or businesses.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Educate Yourself on Monetary Policy</h4>
+                        <p>Understand how central banks and governments influence money supply and interest rates to make informed financial decisions.</p>
                     </div>
                 </div>
             </div>
+        </section>
 
-            <!-- Comparison Table -->
-            <div class="row mt-5">
-                <div class="col-lg-10 mx-auto fade-in">
-                    <table class="comparison-table">
-                        <thead>
-                            <tr>
-                                <th>Aspect</th>
-                                <th>Real Money (Gold/Silver)</th>
-                                <th>Fake Money (Fiat Currency)</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>Value Source</td>
-                                <td>Intrinsic, limited supply</td>
-                                <td>Government decree, unlimited</td>
-                            </tr>
-                            <tr>
-                                <td>Inflation</td>
-                                <td>Historically preserves value</td>
-                                <td>Loses value continuously</td>
-                            </tr>
-                            <tr>
-                                <td>Control</td>
-                                <td>Decentralized, cannot be printed</td>
-                                <td>Centralized, printed at will</td>
-                            </tr>
-                            <tr>
-                                <td>History</td>
-                                <td>5,000+ years as money</td>
-                                <td>50 years of pure fiat</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
+        <!-- Fake Teachers Section -->
+        <section id="fake-teachers">
+            <div class="section-header">
+                <h2>Fake Teachers</h2>
+                <p>Identifying Misleading Financial Education</p>
             </div>
-        </div>
-    </section>
 
-    <!-- Fake Teachers Section -->
-    <section class="section" id="fake-teachers">
-        <div class="container">
-            <h2 class="section-title fade-in">FAKE TEACHERS</h2>
-            <div class="row">
-                <div class="col-lg-6 fade-in">
-                    <div class="infographic-container">
-                        <h4 class="text-center mb-4">The Education Gap</h4>
-                        <canvas id="educationChart" width="400" height="300"></canvas>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-graduation-cap"></i>
                     </div>
+                    <h3>Who Are Fake Teachers?</h3>
+                    <p>These are individuals or institutions that provide financial education or advice that is outdated, biased, or incorrect.</p>
+                    <p>Traditional schooling often teaches people to be employees rather than entrepreneurs or investors, perpetuating myths like "go to school, get a good job, save money."</p>
                 </div>
-                <div class="col-lg-6 fade-in">
-                    <div class="content-card">
-                        <div class="card-icon">
-                            <i class="fas fa-user-graduate"></i>
-                        </div>
-                        <h3 class="mb-3">Broken Education System</h3>
-                        <p>Kiyosaki argues that traditional education system is designed to create employees, not entrepreneurs. The "fake teachers" include:</p>
-                        <div class="mt-4">
-                            <div class="mb-3">
-                                <h5><i class="fas fa-school text-warning me-2"></i> Academic Institutions</h5>
-                                <p>Teach how to work for money, not make money work for you</p>
-                            </div>
-                            <div class="mb-3">
-                                <h5><i class="fas fa-tv text-warning me-2"></i> Financial Media</h5>
-                                <p>Promotes speculation and gambling disguised as investing</p>
-                            </div>
-                            <div class="mb-3">
-                                <h5><i class="fas fa-briefcase text-warning me-2"></i> Financial Advisors</h5>
-                                <p>Sell products rather than teach financial literacy</p>
-                            </div>
-                        </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
                     </div>
+                    <h3>Why Are They Problematic?</h3>
+                    <p>Schools rarely teach about investing, taxes, or how money works, leaving people unprepared for real-world financial challenges.</p>
+                    <p>Financial advisors may push products that benefit themselves more than their clients, creating conflicts of interest.</p>
                 </div>
             </div>
 
-            <!-- Financial Literacy Stats -->
-            <div class="row mt-5">
-                <div class="col-lg-12 fade-in">
-                    <div class="infographic-container">
-                        <h3 class="infographic-title">Financial Literacy Crisis</h3>
-                        <div class="row">
-                            <div class="col-md-3">
-                                <div class="stat-box">
-                                    <div class="stat-number">57%</div>
-                                    <div class="stat-label">Adults financially illiterate</div>
-                                </div>
-                            </div>
-                            <div class="col-md-3">
-                                <div class="stat-box">
-                                    <div class="stat-number">0%</div>
-                                    <div class="stat-label">Schools teaching real finance</div>
-                                </div>
-                            </div>
-                            <div class="col-md-3">
-                                <div class="stat-box">
-                                    <div class="stat-number">$15T</div>
-                                    <div class="stat-label">US household debt</div>
-                                </div>
-                            </div>
-                            <div class="col-md-3">
-                                <div class="stat-box">
-                                    <div class="stat-number">63%</div>
-                                    <div class="stat-label">Can't handle $400 emergency</div>
-                                </div>
-                            </div>
+            <div class="infographic-container">
+                <h3 class="infographic-title">Types of Financial Teachers</h3>
+                <div class="teachers-infographic">
+                    <div class="teacher-type fake-teacher">
+                        <div class="teacher-icon">
+                            <i class="fas fa-user-times"></i>
                         </div>
+                        <h4>Fake Teachers</h4>
+                        <ul style="text-align: left; list-style: none; padding-left: 0;">
+                            <li>• Promote outdated advice</li>
+                            <li>• Focus on job security</li>
+                            <li>• Discourage risk-taking</li>
+                            <li>• Teach saving over investing</li>
+                        </ul>
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Fake Assets Section -->
-    <section class="section" id="fake-assets" style="background-color: var(--primary-dark);">
-        <div class="container">
-            <h2 class="section-title fade-in">FAKE ASSETS</h2>
-            <div class="row">
-                <div class="col-lg-6 fade-in">
-                    <div class="content-card">
-                        <div class="card-icon">
-                            <i class="fas fa-home"></i>
+                    <div class="teacher-type real-teacher">
+                        <div class="teacher-icon">
+                            <i class="fas fa-user-check"></i>
                         </div>
-                        <h3 class="mb-3">The Asset Illusion</h3>
-                        <p>What most people consider assets are actually liabilities that drain wealth. Kiyosaki's revolutionary definition:</p>
-                        <blockquote class="mt-4 p-3 border-start border-4 border-warning">
-                            <p class="mb-0">"An asset puts money in your pocket. A liability takes money out of your pocket."</p>
-                        </blockquote>
-                        <p class="mt-3">Common fake assets include:</p>
-                        <ul>
-                            <li>Your primary residence (with mortgage)</li>
-                            <li>Cars that depreciate</li>
-                            <li>College degrees without ROI</li>
-                            <li>Savings accounts losing to inflation</li>
-                            <li>401(k)s and mutual funds with hidden fees</li>
+                        <h4>Real Teachers</h4>
+                        <ul style="text-align: left; list-style: none; padding-left: 0;">
+                            <li>• Share practical experience</li>
+                            <li>• Encourage entrepreneurship</li>
+                            <li>• Teach financial literacy</li>
+                            <li>• Focus on wealth creation</li>
                         </ul>
                     </div>
                 </div>
-                <div class="col-lg-6 fade-in">
-                    <div class="infographic-container">
-                        <h4 class="text-center mb-4">Asset vs Liability Flow</h4>
-                        <div class="row">
-                            <div class="col-6">
-                                <div class="text-center mb-4">
-                                    <div class="bg-success bg-opacity-25 rounded p-3">
-                                        <i class="fas fa-arrow-down fa-3x text-success mb-2"></i>
-                                        <h5 class="text-success">REAL ASSETS</h5>
-                                        <p class="small">Money IN → Your Pocket</p>
-                                    </div>
-                                </div>
-                                <ul class="list-unstyled">
-                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Rental properties</li>
-                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Dividend stocks</li>
-                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Business systems</li>
-                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Intellectual property</li>
-                                </ul>
-                            </div>
-                            <div class="col-6">
-                                <div class="text-center mb-4">
-                                    <div class="bg-danger bg-opacity-25 rounded p-3">
-                                        <i class="fas fa-arrow-up fa-3x text-danger mb-2"></i>
-                                        <h5 class="text-danger">FAKE ASSETS</h5>
-                                        <p class="small">Money OUT → Your Pocket</p>
-                                    </div>
-                                </div>
-                                <ul class="list-unstyled">
-                                    <li class="mb-2"><i class="fas fa-times text-danger me-2"></i>Primary home</li>
-                                    <li class="mb-2"><i class="fas fa-times text-danger me-2"></i>Car loans</li>
-                                    <li class="mb-2"><i class="fas fa-times text-danger me-2"></i>Consumer debt</li>
-                                    <li class="mb-2"><i class="fas fa-times text-danger me-2"></i>Tuition without ROI</li>
-                                </ul>
-                            </div>
+            </div>
+
+            <div class="action-steps">
+                <h3 class="infographic-title">Actionable Advice</h3>
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Seek Financial Education Outside Traditional Systems</h4>
+                        <p>Read books, attend seminars, and learn from successful entrepreneurs and investors who have practical experience.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Question Conventional Wisdom</h4>
+                        <p>Don't accept financial advice blindly; verify and understand the reasoning behind it to make informed decisions.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fake Assets Section -->
+        <section id="fake-assets">
+            <div class="section-header">
+                <h2>Fake Assets</h2>
+                <p>Distinguishing True Wealth Builders from Financial Traps</p>
+            </div>
+
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3>What Are Fake Assets?</h3>
+                    <p>Assets that appear valuable but do not generate income or appreciate in real terms. Examples include expensive cars, luxury goods, or even some real estate bought without cash flow.</p>
+                    <p>These drain your resources instead of building wealth, often disguised as status symbols or investments.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <h3>Why Are They Dangerous?</h3>
+                    <p>Buying a luxury car that depreciates rapidly and costs money to maintain versus investing in rental property that generates monthly income.</p>
+                    <p>Purchasing stocks or cryptocurrencies without understanding their fundamentals or risks can lead to significant financial losses.</p>
+                </div>
+            </div>
+
+            <div class="infographic-container">
+                <h3 class="infographic-title">Asset Classification</h3>
+                <div class="assets-infographic">
+                    <div class="asset-item fake-asset">
+                        <div class="asset-icon">
+                            <i class="fas fa-car"></i>
                         </div>
+                        <div class="asset-label">Luxury Cars</div>
+                        <div class="asset-description">Depreciates rapidly, high maintenance costs</div>
                     </div>
-                </div>
-            </div>
-
-            <!-- Wealth Building Strategy -->
-            <div class="row mt-5">
-                <div class="col-lg-12 fade-in">
-                    <div class="content-card">
-                        <h3 class="text-center mb-4">The Wealth Building Pyramid</h3>
-                        <div class="row align-items-center">
-                            <div class="col-md-3 text-center">
-                                <div class="bg-danger bg-opacity-25 rounded p-4 mb-3">
-                                    <h4 class="text-danger">Level 4</h4>
-                                    <p class="small">Speculation & Gambling</p>
-                                    <p class="text-warning">Crypto, Meme Stocks, Options</p>
-                                </div>
-                            </div>
-                            <div class="col-md-3 text-center">
-                                <div class="bg-warning bg-opacity-25 rounded p-4 mb-3">
-                                    <h4 class="text-warning">Level 3</h4>
-                                    <p class="small">Traditional Investing</p>
-                                    <p>401(k), Mutual Funds, Stocks</p>
-                                </div>
-                            </div>
-                            <div class="col-md-3 text-center">
-                                <div class="bg-info bg-opacity-25 rounded p-4 mb-3">
-                                    <h4 class="text-info">Level 2</h4>
-                                    <p class="small">Real Assets</p>
-                                    <p>Real Estate, Businesses, Metals</p>
-                                </div>
-                            </div>
-                            <div class="col-md-3 text-center">
-                                <div class="bg-success bg-opacity-25 rounded p-4 mb-3">
-                                    <h4 class="text-success">Level 1</h4>
-                                    <p class="small">Financial Education</p>
-                                    <p class="text-success">The Foundation of Wealth</p>
-                                </div>
-                            </div>
+                    <div class="asset-item fake-asset">
+                        <div class="asset-icon">
+                            <i class="fas fa-tshirt"></i>
                         </div>
+                        <div class="asset-label">Designer Goods</div>
+                        <div class="asset-description">No income generation, loses value</div>
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Video Section -->
-    <section class="section" id="videos">
-        <div class="container">
-            <h2 class="section-title fade-in">Video Insights</h2>
-            <div class="row">
-                <div class="col-lg-6 mb-4 fade-in">
-                    <h4 class="mb-3">Robert Kiyosaki Explains Fake Money</h4>
-                    <div class="video-container">
-                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+                    <div class="asset-item fake-asset">
+                        <div class="asset-icon">
+                            <i class="fas fa-tv"></i>
+                        </div>
+                        <div class="asset-label">Electronics</div>
+                        <div class="asset-description">Rapid depreciation, ongoing costs</div>
                     </div>
-                    <p class="mt-3">Kiyosaki breaks down how the financial system creates fake money and what it means for your wealth.</p>
-                </div>
-                <div class="col-lg-6 mb-4 fade-in">
-                    <h4 class="mb-3">The Truth About Financial Education</h4>
-                    <div class="video-container">
-                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+                    <div class="asset-item real-asset">
+                        <div class="asset-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <div class="asset-label">Rental Property</div>
+                        <div class="asset-description">Generates monthly cash flow</div>
                     </div>
-                    <p class="mt-3">Why traditional schools fail to teach financial literacy and what you need to learn instead.</p>
-                </div>
-                <div class="col-lg-6 mb-4 fade-in">
-                    <h4 class="mb-3">Assets vs Liabilities Explained</h4>
-                    <div class="video-container">
-                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+                    <div class="asset-item real-asset">
+                        <div class="asset-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="asset-label">Dividend Stocks</div>
+                        <div class="asset-description">Regular income, potential growth</div>
                     </div>
-                    <p class="mt-3">A detailed explanation of what truly constitutes an asset in today's economy.</p>
-                </div>
-                <div class="col-lg-6 mb-4 fade-in">
-                    <h4 class="mb-3">Building Real Wealth in 2024</h4>
-                    <div class="video-container">
-                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
-                    </div>
-                    <p class="mt-3">Practical strategies for building wealth despite the financial deceptions.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Resources Section -->
-    <section class="section" id="resources" style="background-color: var(--primary-dark);">
-        <div class="container">
-            <h2 class="section-title fade-in">Resources & Tools</h2>
-            <div class="row">
-                <div class="col-lg-4 mb-4 fade-in">
-                    <div class="content-card text-center">
-                        <i class="fas fa-book fa-3x text-warning mb-3"></i>
-                        <h4>Get The Book</h4>
-                        <p>Order your copy of "FAKE" and start your journey to financial truth.</p>
-                        <button class="btn btn-primary-custom btn-custom mt-3">Buy Now</button>
-                    </div>
-                </div>
-                <div class="col-lg-4 mb-4 fade-in">
-                    <div class="content-card text-center">
-                        <i class="fas fa-calculator fa-3x text-warning mb-3"></i>
-                        <h4>Wealth Calculator</h4>
-                        <p>Calculate your real net worth and identify fake assets in your portfolio.</p>
-                        <button class="btn btn-primary-custom btn-custom mt-3">Calculate</button>
-                    </div>
-                </div>
-                <div class="col-lg-4 mb-4 fade-in">
-                    <div class="content-card text-center">
-                        <i class="fas fa-users fa-3x text-warning mb-3"></i>
-                        <h4>Join Community</h4>
-                        <p>Connect with others on the path to financial freedom.</p>
-                        <button class="btn btn-primary-custom btn-custom mt-3">Join Now</button>
+                    <div class="asset-item real-asset">
+                        <div class="asset-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div class="asset-label">Business</div>
+                        <div class="asset-description">Creates value, scalable income</div>
                     </div>
                 </div>
             </div>
 
-            <!-- Newsletter Signup -->
-            <div class="row mt-5">
-                <div class="col-lg-8 mx-auto fade-in">
-                    <div class="infographic-container text-center">
-                        <h3 class="infographic-title">Stay Informed</h3>
-                        <p class="mb-4">Get weekly insights on financial truth and wealth building strategies.</p>
-                        <form class="row g-3 justify-content-center">
-                            <div class="col-md-6">
-                                <input type="email" class="form-control bg-dark text-white border-secondary" placeholder="Enter your email">
-                            </div>
-                            <div class="col-md-3">
-                                <button type="submit" class="btn btn-primary-custom btn-custom w-100">Subscribe</button>
-                            </div>
-                        </form>
+            <div class="action-steps">
+                <h3 class="infographic-title">Actionable Advice</h3>
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Focus on Cash-Flowing Assets</h4>
+                        <p>Invest in assets that produce regular income, such as rental properties, dividend-paying stocks, or businesses.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Avoid Liabilities Masquerading as Assets</h4>
+                        <p>Be critical of purchases that do not contribute to your financial growth and understand the true cost of ownership.</p>
                     </div>
                 </div>
             </div>
+        </section>
+
+        <!-- Additional Insights Section -->
+        <section id="insights">
+            <div class="section-header">
+                <h2>Additional Insights</h2>
+                <p>Building Real Wealth in Today's Economy</p>
+            </div>
+
+            <div class="stats-container">
+                <div class="stat-item">
+                    <div class="stat-number" data-target="78">0</div>
+                    <div class="stat-label">% of Americans living paycheck to paycheck</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="62">0</div>
+                    <div class="stat-label">% lack emergency savings</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="85">0</div>
+                    <div class="stat-label">% want better financial education</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="3">0</div>
+                    <div class="stat-label">income streams recommended</div>
+                </div>
+            </div>
+
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>The Lies That Keep People Poor</h3>
+                    <p>Kiyosaki emphasizes that systemic misinformation and financial illiteracy trap many people in cycles of debt and poverty.</p>
+                    <p>Understanding the difference between assets and liabilities is crucial to breaking free from financial constraints.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>Building Real Wealth</h3>
+                    <p>Continuously improve your knowledge about money, investing, and economics. Consider creating or investing in businesses that generate income.</p>
+                    <p>Don't rely solely on a paycheck; diversify your income sources to build financial resilience.</p>
+                </div>
+            </div>
+
+            <div class="action-steps">
+                <h3 class="infographic-title">Practical Steps to Financial Freedom</h3>
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Track Your Cash Flow</h4>
+                        <p>Know where your money comes from and where it goes to identify opportunities for improvement.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Invest in Yourself</h4>
+                        <p>Learn skills that increase your earning potential and open new opportunities for wealth creation.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Start Small</h4>
+                        <p>Begin investing with what you have; even small cash-flowing assets matter and can grow over time.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>Network</h4>
+                        <p>Surround yourself with financially savvy people who can provide guidance and opportunities.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h4>Be Skeptical</h4>
+                        <p>Question financial advice and do your own research before making important decisions.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Summary Section -->
+        <section>
+            <div class="section-header">
+                <h2>Summary</h2>
+                <p>Key Takeaways from Kiyosaki's Perspective</p>
+            </div>
+
+            <div class="card">
+                <p style="font-size: 1.1rem; line-height: 1.8;">
+                    Robert T. Kiyosaki's "Fake" challenges readers to rethink their understanding of money, education, and assets. By recognizing the pitfalls of fake money, fake teachers, and fake assets, you can take control of your financial future through education, smart investing, and critical thinking.
+                </p>
+                <p style="font-size: 1.1rem; line-height: 1.8; margin-top: 1rem;">
+                    For a deeper dive, reading the full book will provide richer examples, stories, and detailed strategies directly from Kiyosaki's experience, helping you navigate the complex world of modern finance with confidence and clarity.
+                </p>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <div class="cta">
+            <h2>Ready to Transform Your Financial Future?</h2>
+            <p>Start your journey to financial literacy and independence today</p>
+            <a href="#" class="cta-button">Get the Book</a>
         </div>
-    </section>
+    </main>
 
     <!-- Footer -->
-    <footer class="py-5" style="background-color: var(--accent-dark);">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-4 mb-4">
-                    <h5 class="text-warning mb-3">About FAKE</h5>
-                    <p>Exposing the financial lies that keep the poor and middle class trapped in economic struggle.</p>
-                </div>
-                <div class="col-lg-4 mb-4">
-                    <h5 class="text-warning mb-3">Quick Links</h5>
-                    <ul class="list-unstyled">
-                        <li><a href="#fake-money" class="text-secondary text-decoration-none">Fake Money</a></li>
-                        <li><a href="#fake-teachers" class="text-secondary text-decoration-none">Fake Teachers</a></li>
-                        <li><a href="#fake-assets" class="text-secondary text-decoration-none">Fake Assets</a></li>
-                        <li><a href="#videos" class="text-secondary text-decoration-none">Videos</a></li>
-                    </ul>
-                </div>
-                <div class="col-lg-4 mb-4">
-                    <h5 class="text-warning mb-3">Connect</h5>
-                    <div class="d-flex gap-3">
-                        <a href="#" class="text-secondary fs-4"><i class="fab fa-facebook"></i></a>
-                        <a href="#" class="text-secondary fs-4"><i class="fab fa-twitter"></i></a>
-                        <a href="#" class="text-secondary fs-4"><i class="fab fa-youtube"></i></a>
-                        <a href="#" class="text-secondary fs-4"><i class="fab fa-instagram"></i></a>
-                    </div>
-                </div>
+    <footer>
+        <div class="footer-content">
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
             </div>
-            <hr class="border-secondary my-4">
-            <div class="text-center text-secondary">
-                <p>&copy; 2024 FAKE Book Website. All rights reserved. | Based on Robert T. Kiyosaki's work</p>
-            </div>
+            <p>&copy; 2024 Fake: Fake Money, Fake Teachers, Fake Assets. All rights reserved.</p>
         </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
         // Loader
-        window.addEventListener('load', function() {
-            setTimeout(function() {
+        window.addEventListener('load', () => {
+            setTimeout(() => {
                 document.getElementById('loader').classList.add('hidden');
             }, 1000);
         });
 
-        // Smooth scrolling
+        // Smooth Scrolling
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
                 e.preventDefault();
@@ -933,13 +1101,13 @@
             });
         });
 
-        // Fade in animation on scroll
+        // Intersection Observer for animations
         const observerOptions = {
             threshold: 0.1,
             rootMargin: '0px 0px -50px 0px'
         };
 
-        const observer = new IntersectionObserver(function(entries) {
+        const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('visible');
@@ -947,97 +1115,101 @@
             });
         }, observerOptions);
 
-        document.querySelectorAll('.fade-in').forEach(el => {
-            observer.observe(el);
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
         });
 
-        // Navbar background on scroll
-        window.addEventListener('scroll', function() {
-            const navbar = document.querySelector('.navbar');
-            if (window.scrollY > 50) {
-                navbar.style.backgroundColor = 'rgba(10, 10, 10, 0.98)';
-            } else {
-                navbar.style.backgroundColor = 'rgba(10, 10, 10, 0.95)';
-            }
-        });
+        // Animated Counter
+        const animateCounter = (element) => {
+            const target = parseInt(element.getAttribute('data-target'));
+            const increment = target / 100;
+            let current = 0;
 
-        // Education Chart
-        const ctx = document.getElementById('educationChart');
-        if (ctx) {
-            new Chart(ctx, {
-                type: 'radar',
-                data: {
-                    labels: ['Financial Literacy', 'Tax Knowledge', 'Investment Skills', 'Business Acumen', 'Debt Management'],
-                    datasets: [{
-                        label: 'Traditional Education',
-                        data: [10, 5, 15, 10, 20],
-                        borderColor: 'rgba(231, 76, 60, 0.8)',
-                        backgroundColor: 'rgba(231, 76, 60, 0.2)',
-                    }, {
-                        label: 'Real Financial Education',
-                        data: [90, 85, 80, 75, 95],
-                        borderColor: 'rgba(46, 204, 113, 0.8)',
-                        backgroundColor: 'rgba(46, 204, 113, 0.2)',
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    scales: {
-                        r: {
-                            beginAtZero: true,
-                            max: 100,
-                            ticks: {
-                                color: '#b0b0b0'
-                            },
-                            grid: {
-                                color: 'rgba(255, 255, 255, 0.1)'
-                            },
-                            pointLabels: {
-                                color: '#ffffff'
-                            }
-                        }
-                    },
-                    plugins: {
-                        legend: {
-                            labels: {
-                                color: '#ffffff'
-                            }
-                        }
-                    }
+            const updateCounter = () => {
+                current += increment;
+                if (current < target) {
+                    element.textContent = Math.ceil(current);
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    element.textContent = target;
+                }
+            };
+
+            updateCounter();
+        };
+
+        // Trigger counter animation when in view
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.classList.contains('animated')) {
+                    animateCounter(entry.target);
+                    entry.target.classList.add('animated');
                 }
             });
-        }
+        }, { threshold: 0.5 });
 
-        // Form submission
-        document.querySelector('form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const email = this.querySelector('input[type="email"]').value;
-            if (email) {
-                // Create success message
-                const successMsg = document.createElement('div');
-                successMsg.className = 'alert alert-success mt-3';
-                successMsg.textContent = 'Thank you for subscribing! Check your email for confirmation.';
-                this.appendChild(successMsg);
-                
-                // Clear form
-                this.querySelector('input[type="email"]').value = '';
-                
-                // Remove message after 3 seconds
-                setTimeout(() => {
-                    successMsg.remove();
-                }, 3000);
-            }
+        document.querySelectorAll('.stat-number').forEach(counter => {
+            counterObserver.observe(counter);
         });
 
-        // Add interactive hover effects to stat boxes
-        document.querySelectorAll('.stat-box').forEach(box => {
-            box.addEventListener('mouseenter', function() {
-                this.style.transform = 'scale(1.05) translateY(-5px)';
+        // Asset item hover effect
+        document.querySelectorAll('.asset-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const isReal = this.classList.contains('real-asset');
+                const message = isReal ? 
+                    'This is a real asset that generates income!' : 
+                    'This is a fake asset that drains your resources!';
+                
+                // Create tooltip
+                const tooltip = document.createElement('div');
+                tooltip.style.cssText = `
+                    position: fixed;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    background: ${isReal ? 'var(--success)' : 'var(--danger)'};
+                    color: white;
+                    padding: 1rem 2rem;
+                    border-radius: 10px;
+                    font-weight: bold;
+                    z-index: 1000;
+                    animation: fadeInOut 2s ease-in-out;
+                `;
+                tooltip.textContent = message;
+                document.body.appendChild(tooltip);
+
+                // Add fade animation
+                const style = document.createElement('style');
+                style.textContent = `
+                    @keyframes fadeInOut {
+                        0% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+                        20% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+                        80% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+                        100% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+                    }
+                `;
+                document.head.appendChild(style);
+
+                setTimeout(() => {
+                    tooltip.remove();
+                    style.remove();
+                }, 2000);
             });
-            box.addEventListener('mouseleave', function() {
-                this.style.transform = 'scale(1) translateY(0)';
-            });
+        });
+
+        // Header scroll effect
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            const header = document.querySelector('header');
+            
+            if (currentScroll > 100) {
+                header.style.background = 'linear-gradient(135deg, rgba(10, 14, 39, 0.95) 0%, rgba(21, 25, 50, 0.95) 100%)';
+            } else {
+                header.style.background = 'linear-gradient(135deg, rgba(10, 14, 39, 0.9) 0%, rgba(21, 25, 50, 0.9) 100%)';
+            }
+            
+            lastScroll = currentScroll;
         });
     </script>
 </body>
